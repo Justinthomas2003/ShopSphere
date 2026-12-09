@@ -1,0 +1,71 @@
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.topbar select{max-width:180px}
+.nav-button,.admin-nav{border:0;background:transparent;color:#fff;font-weight:700;cursor:pointer;padding:8px}
+.nav-button:hover,.admin-nav:hover,.text-button:hover{color:#f97316}
+.categorybar button{border:0;background:transparent;color:#fff;cursor:pointer;padding:6px 0}
+.categorybar button:hover{text-decoration:underline}
+.banner-error{margin:0;padding:8px 4%;background:#fee2e2;color:#991b1b}
+.text-button{border:0;background:none;color:#2563eb;cursor:pointer;padding:8px 0;font-weight:700}
+.danger-text{color:#b91c1c}
+.muted,.table-subtext{color:#64748b;font-size:13px}
+.inline-message{font-size:12px;color:#166534}
+.filter-panel{display:flex;flex-wrap:wrap;align-items:end;gap:12px;background:#fff;border:1px solid #e5e7eb;padding:16px;border-radius:8px;margin:12px 0 20px}
+.filter-panel label,.form-grid label,.form-stack label{display:grid;gap:6px;font-size:13px;font-weight:700}
+.filter-panel input,.filter-panel select,.form-grid input,.form-grid select,.form-grid textarea,.form-stack select,.inline-filter select{border:1px solid #cbd5e1;border-radius:5px;padding:9px;min-width:120px;background:#fff}
+.checkbox-label{display:flex!important;align-items:center;gap:8px;min-height:38px}
+.checkbox-label input{min-width:auto}
+.filter-submit{width:auto;min-width:120px}
+.error-box{margin:12px 0;background:#fee2e2;border:1px solid #fecaca;color:#991b1b;padding:12px 14px;border-radius:6px}
+.success-message{color:#166534;background:#dcfce7;padding:12px;border-radius:6px}
+.pagination{display:flex;align-items:center;justify-content:center;gap:18px;padding:24px}
+.pagination button,.secondary-button{border:1px solid #cbd5e1;background:#fff;padding:8px 12px;border-radius:5px;cursor:pointer}
+.pagination button:disabled,.secondary-button:disabled,.danger-button:disabled{opacity:.55;cursor:not-allowed}
+.cart-item-copy{flex:1}
+.cart-item-copy h3{margin-top:0}
+.quantity-control{display:flex;align-items:center;gap:12px}
+.quantity-control button{border:1px solid #cbd5e1;background:#fff;border-radius:5px;width:34px;height:34px;cursor:pointer}
+.quantity-control button:disabled{opacity:.5;cursor:not-allowed}
+.summary-total,.checkout-total{border-top:1px solid #e5e7eb;padding-top:14px;font-size:18px}
+.button-link{display:block;text-align:center;text-decoration:none}
+.checkout-layout{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:start}
+.panel{background:#fff;border:1px solid #e5e7eb;border-radius:8px;padding:22px;margin:12px 0}
+.panel h2,.panel h3{margin-top:0}
+.form-stack{display:grid;gap:16px}
+.checkout-item{display:flex;justify-content:space-between;gap:18px;padding:12px 0;border-bottom:1px solid #e5e7eb}
+.checkout-total{display:flex;justify-content:space-between;margin-top:12px;padding-top:16px}
+.payment-result{max-width:700px}
+.payment-result .button-link{margin:16px 0}
+.order-list{display:grid;gap:12px}
+.order-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;background:#fff;border:1px solid #e5e7eb;border-radius:8px;padding:18px}
+.order-summary>div{display:flex;justify-content:space-between;gap:12px}
+.order-summary>a{color:#2563eb;font-weight:700}
+.status-pill{display:inline-block;background:#e2e8f0;border-radius:999px;padding:3px 9px;font-size:12px}
+.order-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.danger-button{border:1px solid #fecaca;background:#fff;color:#b91c1c;padding:8px 12px;border-radius:5px;cursor:pointer}
+.admin-page{max-width:1280px;min-height:70vh;margin:auto;padding:28px 20px}
+.admin-tabs{display:flex;flex-wrap:wrap;gap:8px;border-bottom:1px solid #cbd5e1;margin:18px 0}
+.admin-tabs button{border:0;background:transparent;padding:12px 16px;cursor:pointer;font-weight:700;color:#334155}
+.admin-tabs button.active{border-bottom:3px solid #f97316;color:#111827}
+.admin-content{padding:4px 0 30px}
+.metric-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0}
+.metric-card{background:#fff;border:1px solid #e5e7eb;border-radius:8px;padding:18px;display:grid;gap:8px}
+.metric-card span{color:#64748b;font-size:13px}
+.metric-card strong{font-size:24px}
+.admin-columns{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.table-line{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid #e5e7eb}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.form-grid h3,.form-grid .form-actions{grid-column:1/-1}
+.form-grid textarea{min-height:70px;resize:vertical}
+.form-actions{display:flex;gap:12px;align-items:center}
+.form-actions .primary{width:auto}
+.table-wrap{overflow:auto;background:#fff;border-radius:8px;margin:14px 0}
+.table-wrap table{border-collapse:collapse;width:100%;min-width:680px}
+.table-wrap th,.table-wrap td{text-align:left;padding:12px;border-bottom:1px solid #e5e7eb;vertical-align:top}
+.table-wrap th{background:#f8fafc;color:#334155;font-size:13px}
+.table-subtext{display:block;margin-top:4px}
+.table-actions{display:flex;align-items:center;gap:8px}
+.table-actions select{border:1px solid #cbd5e1;background:#fff;border-radius:5px;padding:7px;max-width:160px}
+.inline-filter{display:flex;gap:10px;align-items:center;margin:12px 0;font-weight:700}
+.inline-filter select{min-width:170px}
+@media(max-width:900px){.topbar select{max-width:130px}.checkout-layout,.admin-columns{grid-template-columns:1fr}.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.filter-panel{align-items:stretch}.filter-panel label,.filter-panel .filter-submit{width:100%}.filter-panel input,.filter-panel select{width:100%}.checkout-layout{grid-template-columns:1fr}.order-summary,.order-meta{grid-template-columns:1fr}.metric-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.form-grid h3,.form-grid .form-actions{grid-column:auto}.form-actions{flex-wrap:wrap}.form-actions .primary{width:100%}.quantity-control{gap:6px}}

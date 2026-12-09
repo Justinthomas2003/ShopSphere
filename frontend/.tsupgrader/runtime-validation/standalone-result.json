@@ -1,0 +1,30 @@
+{
+  "planHash": "d86830aff24fd12d39740539775264209567d11c740cf30ab014e355efd3de79",
+  "phase": "standalone",
+  "recordedAtUtc": "2026-12-02T08:42:01.8683777Z",
+  "retryCount": 2,
+  "resetBaseline": false,
+  "complete": true,
+  "result": {
+    "setupSucceeded": false,
+    "setupDurationMs": 60079,
+    "setupFailureOutput": "setup step 0 \u0027npm\u0027 failed (exit=, timedOut=True)\r\nnpm warn deprecated whatwg-encoding@3.1.1: Use @exodus/bytes instead for a more spec-conformant and faster implementation\r\n",
+    "assertions": [],
+    "executions": [
+      {
+        "source": "setup[0]",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.CMD",
+        "args": [
+          "ci",
+          "--prefer-offline",
+          "--no-audit",
+          "--no-fund"
+        ],
+        "cwd": "C:\\Users\\admin\\OneDrive\\Desktop\\amazon\\frontend",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      }
+    ]
+  }
+}
