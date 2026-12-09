@@ -1,0 +1,214 @@
+{
+  "info": {
+    "name": "ShopSphere API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": ["pm.variables.set('expectedStatus', '');"]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "const expectedStatus = pm.variables.get('expectedStatus');",
+          "pm.test('HTTP status is successful or expected', function () { if (expectedStatus) pm.response.to.have.status(Number(expectedStatus)); else pm.expect(pm.response.code).to.be.within(200, 299); });",
+          "pm.test('Response body is valid JSON when present', function () { const text = pm.response.text(); if (!text || !text.trim()) return; const body = pm.response.json(); pm.expect(body && typeof body === 'object').to.eql(true); });"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:18080" },
+    { "key": "customerEmail", "value": "" },
+    { "key": "customerPassword", "value": "" },
+    { "key": "adminEmail", "value": "" },
+    { "key": "adminPassword", "value": "" },
+    { "key": "accessToken", "value": "" },
+    { "key": "adminToken", "value": "" },
+    { "key": "productId", "value": "1" },
+    { "key": "categoryId", "value": "1" },
+    { "key": "cartItemId", "value": "" },
+    { "key": "orderId", "value": "" },
+    { "key": "paymentId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Register customer",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/auth/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Postman Customer\",\"email\":\"{{customerEmail}}\",\"password\":\"{{customerPassword}}\"}"
+            }
+          },
+          "event": [
+            { "listen": "prerequest", "script": { "exec": ["pm.collectionVariables.set('customerEmail', `postman-${Date.now()}@example.test`);"] } },
+            { "listen": "test", "script": { "exec": ["const json = pm.response.json(); pm.test('Registration returns an access token', () => pm.expect(json.accessToken).to.be.a('string')); if (json.accessToken) pm.collectionVariables.set('accessToken', json.accessToken);"] } }
+          ]
+        },
+        {
+          "name": "Login customer",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/auth/login",
+            "body": { "mode": "raw", "raw": "{\"email\":\"{{customerEmail}}\",\"password\":\"{{customerPassword}}\"}" }
+          },
+          "event": [{ "listen": "test", "script": { "exec": ["const json = pm.response.json(); pm.test('Customer login returns an access token', () => pm.expect(json.accessToken).to.be.a('string')); if (json.accessToken) pm.collectionVariables.set('accessToken', json.accessToken);"] } }]
+        },
+        {
+          "name": "Customer profile",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/api/users/profile"
+          }
+        },
+        {
+          "name": "Customer forbidden from admin dashboard",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/api/admin/dashboard"
+          },
+          "event": [{ "listen": "prerequest", "script": { "exec": ["pm.variables.set('expectedStatus', 403);"] } }]
+        },
+        {
+          "name": "Login admin",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/auth/login",
+            "body": { "mode": "raw", "raw": "{\"email\":\"{{adminEmail}}\",\"password\":\"{{adminPassword}}\"}" }
+          },
+          "event": [{ "listen": "test", "script": { "exec": ["const json = pm.response.json(); pm.test('Admin login returns an access token', () => pm.expect(json.accessToken).to.be.a('string')); if (json.accessToken) pm.collectionVariables.set('adminToken', json.accessToken);"] } }]
+        }
+      ]
+    },
+    {
+      "name": "Products and categories",
+      "item": [
+        { "name": "List products", "request": { "method": "GET", "url": "{{baseUrl}}/api/products?page=0&size=12" } },
+        { "name": "Search products", "request": { "method": "GET", "url": "{{baseUrl}}/api/products/search?keyword=Essential&inStock=true&page=0&size=10&sortBy=price&direction=asc" } },
+        { "name": "Get product", "request": { "method": "GET", "url": "{{baseUrl}}/api/products/{{productId}}" } },
+        { "name": "List categories", "request": { "method": "GET", "url": "{{baseUrl}}/api/categories" } },
+        {
+          "name": "Create product (admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/api/products",
+            "body": { "mode": "raw", "raw": "{\"name\":\"Postman Product\",\"description\":\"Demo product\",\"price\":999.00,\"stock\":25,\"active\":false}" }
+          },
+          "event": [{ "listen": "test", "script": { "exec": ["const json = pm.response.json(); pm.test('Test product is inactive', () => { pm.expect(json.id).to.be.a('number'); pm.expect(json.active).to.eql(false); });"] } }]
+        },
+        {
+          "name": "Reject invalid product (admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/api/products",
+            "body": { "mode": "raw",             "raw": "{\"name\":\"\",\"description\":\"Invalid product\",\"price\":-1,\"stock\":-1,\"active\":true}" }
+          },
+          "event": [{ "listen": "prerequest", "script": { "exec": ["pm.variables.set('expectedStatus', 400);"] } }]
+        }
+      ]
+    },
+    {
+      "name": "Cart",
+      "item": [
+        { "name": "Get cart", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }], "url": "{{baseUrl}}/api/cart" } },
+        {
+          "name": "Add cart item",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/api/cart/add",
+            "body": { "mode": "raw", "raw": "{\"productId\":{{productId}},\"quantity\":1}" }
+          },
+          "event": [{ "listen": "test", "script": { "exec": ["const json = pm.response.json(); if (json.items && json.items.length) pm.collectionVariables.set('cartItemId', json.items[json.items.length - 1].id);"] } }]
+        },
+        { "name": "Update cart item", "request": { "method": "PUT", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }], "url": "{{baseUrl}}/api/cart/items/{{cartItemId}}?quantity=2" } },
+        { "name": "Remove cart item", "request": { "method": "DELETE", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }], "url": "{{baseUrl}}/api/cart/items/{{cartItemId}}" } },
+        { "name": "Clear cart", "request": { "method": "DELETE", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }], "url": "{{baseUrl}}/api/cart" } }
+      ]
+    },
+    {
+      "name": "Orders and payments",
+      "item": [
+        {
+          "name": "Add item for checkout",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/api/cart/add",
+            "body": { "mode": "raw", "raw": "{\"productId\":{{productId}},\"quantity\":1}" }
+          },
+          "event": [{ "listen": "test", "script": { "exec": ["const json = pm.response.json(); if (json.items && json.items.length) pm.collectionVariables.set('cartItemId', json.items[json.items.length - 1].id);"] } }]
+        },
+        {
+          "name": "Place order",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/api/orders",
+            "body": { "mode": "raw", "raw": "{\"paymentMethod\":\"UPI\"}" }
+          },
+          "event": [{ "listen": "test", "script": { "exec": ["const json = pm.response.json(); if (json.id) pm.collectionVariables.set('orderId', json.id); if (json.payment && json.payment.id) pm.collectionVariables.set('paymentId', json.payment.id);"] } }]
+        },
+        { "name": "Order history", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }], "url": "{{baseUrl}}/api/orders" } },
+        { "name": "Get order", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }], "url": "{{baseUrl}}/api/orders/{{orderId}}" } },
+        {
+          "name": "Process simulated payment",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/api/payments",
+            "body": { "mode": "raw", "raw": "{\"orderId\":{{orderId}},\"method\":\"UPI\",\"result\":\"SUCCESS\"}" }
+          }
+        },
+        { "name": "Get payment", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }], "url": "{{baseUrl}}/api/payments/{{paymentId}}" } },
+        { "name": "Cancel order", "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }], "url": "{{baseUrl}}/api/orders/{{orderId}}/cancel" } }
+      ]
+    },
+    {
+      "name": "Administration",
+      "item": [
+        { "name": "Dashboard", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }], "url": "{{baseUrl}}/api/admin/dashboard" } },
+        { "name": "All orders", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }], "url": "{{baseUrl}}/api/admin/orders" } },
+        { "name": "Customers", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }], "url": "{{baseUrl}}/api/admin/customers" } },
+        { "name": "Low stock report", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }], "url": "{{baseUrl}}/api/admin/reports/inventory" } },
+        { "name": "Sales report", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }], "url": "{{baseUrl}}/api/admin/reports/sales" } }
+      ]
+    }
+  ]
+}
