@@ -50,16 +50,18 @@ npm ci
 npm run dev
 ```
 
-Open `http://127.0.0.1:5173`.
+Open `http://127.0.0.1:5173` for the Vite development server. With Compose, use `http://127.0.0.1:15173`.
 
 The default backend profile uses an in-memory H2 database for development. It is not evidence of PostgreSQL behavior or durable storage.
 
 Useful endpoints:
 
-- Health: `http://localhost:8080/actuator/health`
-- Swagger UI: `http://localhost:8080/swagger-ui/index.html`
-- Products: `http://localhost:8080/api/v1/products`
-- Categories: `http://localhost:8080/api/v1/categories`
+- Local backend health: `http://localhost:8080/actuator/health`
+- Local Swagger UI: `http://localhost:8080/swagger-ui/index.html`
+- Compose backend health: `http://localhost:18080/actuator/health`
+- Compose Swagger UI: `http://localhost:18080/swagger-ui/index.html`
+- Compose products: `http://localhost:18080/api/v1/products`
+- Compose categories: `http://localhost:18080/api/v1/categories`
 
 ## Screenshots
 
@@ -84,7 +86,7 @@ The `postgres` profile enables Flyway and Hibernate schema validation (`ddl-auto
 
 ## Docker Compose
 
-Docker Desktop, Docker Engine, Docker CLI, and Compose are available and were verified on Windows (Docker 29.10.1, Compose v5.8.1, `desktop-linux` context). The Compose database runs `postgres:17-alpine` / PostgreSQL 17.12. The separately installed local PostgreSQL 18.6 remains on host port 5432, so Compose publishes its database on host port 5433. The backend connects to the Compose database over the internal `postgres:5432` service network. Flyway V1/V2, backend health, frontend availability, and database connectivity passed. The `shopsphere_pg` named volume retained its product marker and migration history across a PostgreSQL container restart.
+Docker Desktop, Docker Engine, Docker CLI, and Compose are available and were verified on Windows (Docker 29.10.1, Compose v5.8.1, `desktop-linux` context). The Compose database runs `postgres:17-alpine` / PostgreSQL 17.12 and publishes host port 15433 to avoid collisions with local or other Compose databases. The backend connects over the internal `postgres:5432` service network. Compose publishes the backend on 18080 and frontend on 15173 to avoid collisions with other local projects. Its unique `shopsphere_app_pg` named volume keeps ShopSphere data separate from other projects.
 
 ### Install and start Docker Desktop on Windows
 
@@ -122,7 +124,7 @@ docker compose ps
 docker compose logs --tail=100
 ```
 
-Services are exposed at `http://localhost:5173` (frontend), `http://localhost:8080` (backend), and `localhost:5433` (PostgreSQL from the host). The database data is stored in the `shopsphere_pg` named volume. To stop the services without deleting data:
+Services are exposed at `http://localhost:15173` (frontend), `http://localhost:18080` (backend), and `localhost:15433` (PostgreSQL from the host). The database data is stored in the `shopsphere_app_pg` named volume. To stop the services without deleting data:
 
 ```powershell
 docker compose down
